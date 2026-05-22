@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turq Café System - Presentation Reviewer & Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #8B4513;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            background: #8B4513;
+            color: white;
+            padding: 12px 15px;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        .qa-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #D2691E;
+            page-break-inside: avoid;
+        }
+        
+        .question {
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+        
+        .answer {
+            color: #444;
+            padding-left: 20px;
+            border-left: 2px solid #ddd;
+            padding-left: 15px;
+        }
+        
+        .answer ul {
+            margin-left: 20px;
+        }
+        
+        .answer li {
+            margin-bottom: 5px;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9em;
+            overflow: auto;
+            margin: 10px 0;
+        }
+        
+        .table-section {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th {
+            background: #8B4513;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .tip {
+            background: #e8f4f8;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #0099cc;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ TURQ CAFÉ SYSTEM</h1>
+            <p class="subtitle">Self-Service Kiosk & Operations Management System</p>
+            <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Study Guide & Presentation Reviewer</p>
+        </header>
+
+        <!-- SECTION 1: SYSTEM OVERVIEW -->
+        <div class="section">
+            <div class="section-title">📋 SECTION 1: SYSTEM OVERVIEW</div>
+            
+            <div class="qa-block">
+                <div class="question">Q1: What is the Turq Café System?</div>
+                <div class="answer">
+                    The Turq Café System is a complete café management platform that combines:
+                    <ul>
+                        <li><strong>Customer-facing kiosk</strong> - Self-service ordering interface</li>
+                        <li><strong>Admin dashboard</strong> - Back-office operations management</li>
+                        <li><strong>Database system</strong> - Stores all café data (products, orders, inventory, employees)</li>
+                    </ul>
+                    It streamlines both customer ordering and café operations.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q2: What are the two main user interfaces in the system?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Kiosk Interface (kiosk/)</strong> - For customers to browse menu and place orders</li>
+                        <li><strong>Admin Dashboard (admin/)</strong> - For staff to manage the café operations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q3: What are the main components of the Turq Café System?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Frontend:</strong> Kiosk system for customer ordering and feedback</li>
+                        <li><strong>Backend:</strong> Admin system with dashboard, menu management, inventory tracking</li>
+                        <li><strong>Database:</strong> MySQL database storing all system data</li>
+                        <li><strong>API Layer:</strong> PHP endpoints for order processing and data updates</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q4: Where does the system run and what technology is used?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Server:</strong> XAMPP (Apache, MySQL, PHP) on localhost</li>
+                        <li><strong>Location:</strong> d:\xampp\htdocs\torki_cafe</li>
+                        <li><strong>Backend Language:</strong> PHP</li>
+                        <li><strong>Database:</strong> MySQL (torki_cafe database)</li>
+                        <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: KIOSK (CUSTOMER INTERFACE) -->
+        <div class="section">
+            <div class="section-title">🖥️ SECTION 2: KIOSK (CUSTOMER INTERFACE)</div>
+            
+            <div class="qa-block">
+                <div class="question">Q5: What is the purpose of the kiosk interface?</div>
+                <div class="answer">
+                    The kiosk provides a self-service ordering interface for customers to:
+                    <ul>
+                        <li>Browse the café menu organized by categories</li>
+                        <li>View product details with emojis and descriptions</li>
+                        <li>Place food and beverage orders</li>
+                        <li>Submit feedback and ratings after ordering</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q6: What are the menu categories in the kiosk?</div>
+                <div class="answer">
+                    <table>
+                        <tr>
+                            <th>Category</th>
+                            <th>Emoji</th>
+                            <th>Examples</th>
+                        </tr>
+                        <tr>
+                            <td>Beverages</td>
+                            <td>☕</td>
+                            <td>Caramel Macchiato, Iced Americano, Matcha Latte</td>
+                        </tr>
+                        <tr>
+                            <td>Food</td>
+                            <td>🍽️</td>
+                            <td>Club Sandwich, Pasta Aglio e Olio, Chicken Rice Bowl</td>
+                        </tr>
+                        <tr>
+                            <td>Pastries</td>
+                            <td>🥐</td>
+                            <td>Butter Croissant, Blueberry Muffin, Cinnamon Roll</td>
+                        </tr>
+                        <tr>
+                            <td>Desserts</td>
+                            <td>🍮</td>
+                            <td>Chocolate Lava Cake, Strawberry Cheesecake, Matcha Parfait</td>
+                        </tr>
+                        <tr>
+                            <td>Add-ons</td>
+                            <td>✨</td>
+                            <td>Extra Espresso Shot, Pearl Topping</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q7: What features does the kiosk provide for customers?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Menu browsing with product details and emojis</li>
+                        <li>Add items to cart</li>
+                        <li>Select quantity for each item</li>
+                        <li>Confirm and place order</li>
+                        <li>Provide feedback and ratings (1-5 stars)</li>
+                        <li>Toast notifications for successful orders</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q8: How does the kiosk get the menu items?</div>
+                <div class="answer">
+                    The kiosk calls the function <code>get_menu_by_category()</code> which:
+                    <ul>
+                        <li>Queries the database <code>products</code> table</li>
+                        <li>Retrieves only available products (<code>is_available = 1</code>)</li>
+                        <li>Groups products by their category</li>
+                        <li>Returns organized menu data to display on kiosk</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: ADMIN DASHBOARD -->
+        <div class="section">
+            <div class="section-title">👨‍💼 SECTION 3: ADMIN DASHBOARD</div>
+            
+            <div class="qa-block">
+                <div class="question">Q9: What is the purpose of the admin dashboard?</div>
+                <div class="answer">
+                    The admin dashboard is the back-office system for café staff to manage all operations including:
+                    <ul>
+                        <li>View daily sales and business overview</li>
+                        <li>Manage menu and product availability</li>
+                        <li>Process and track customer orders</li>
+                        <li>Manage employee accounts and roles</li>
+                        <li>Track inventory and ingredients</li>
+                        <li>Manage recipes and ingredients</li>
+                        <li>View reports and analytics</li>
+                        <li>Review customer feedback</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q10: What are the main pages in the admin dashboard?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Dashboard</strong> - Overview with sales stats, top products, weekly charts</li>
+                        <li><strong>Employees</strong> - Add, edit, and manage staff members</li>
+                        <li><strong>Menu</strong> - Add/edit products and toggle availability</li>
+                        <li><strong>Inventory</strong> - Track ingredients and stock levels</li>
+                        <li><strong>Orders</strong> - Monitor and update order status</li>
+                        <li><strong>Recipe</strong> - Link ingredients to products</li>
+                        <li><strong>Feedback</strong> - View customer reviews and ratings</li>
+                        <li><strong>Reports</strong> - Analytics and sales data</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q11: What employee roles exist in the system?</div>
+                <div class="answer">
+                    <table>
+                        <tr>
+                            <th>Role</th>
+                            <th>Responsibilities</th>
+                        </tr>
+                        <tr>
+                            <td>Owner</td>
+                            <td>Full system control, reports, analytics</td>
+                        </tr>
+                        <tr>
+                            <td>Supervisor</td>
+                            <td>Oversee operations, manage staff</td>
+                        </tr>
+                        <tr>
+                            <td>Barista</td>
+                            <td>Prepare beverages, update order status</td>
+                        </tr>
+                        <tr>
+                            <td>Cashier</td>
+                            <td>Process payments, manage cash</td>
+                        </tr>
+                        <tr>
+                            <td>Chef</td>
+                            <td>Prepare food, manage recipes and ingredients</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q12: What information is shown on the admin dashboard?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Today's Statistics:</strong> Total orders, total revenue, average order value</li>
+                        <li><strong>Top Products:</strong> Best-selling items with sales count</li>
+                        <li><strong>Weekly Sales Chart:</strong> Sales trend visualization for last 7 days</li>
+                        <li><strong>Category Sales:</strong> Revenue breakdown by product category</li>
+                        <li><strong>Recent Orders:</strong> Latest orders with status and customer info</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: DATABASE & DATA STRUCTURE -->
+        <div class="section">
+            <div class="section-title">🗄️ SECTION 4: DATABASE & DATA STRUCTURE</div>
+            
+            <div class="qa-block">
+                <div class="question">Q13: What is the name of the database?</div>
+                <div class="answer">
+                    The database is called <strong>torki_cafe</strong> and uses MySQL with UTF-8 Unicode character set.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q14: What database tables exist in the system?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>employees</strong> - Staff member accounts with roles and passwords</li>
+                        <li><strong>customers</strong> - Customer sessions, feedback, and ratings</li>
+                        <li><strong>products</strong> - Menu items, prices, categories, availability</li>
+                        <li><strong>inventory</strong> - Ingredients and stock levels</li>
+                        <li><strong>product_ingredients</strong> - Links products to their ingredients</li>
+                        <li><strong>orders</strong> - Customer orders with status and payment method</li>
+                        <li><strong>order_items</strong> - Individual items within each order</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q15: What information is stored in the PRODUCTS table?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>product_id</strong> - Unique identifier</li>
+                        <li><strong>product_name</strong> - Name of the product</li>
+                        <li><strong>category</strong> - Category (Beverages, Food, Pastries, Desserts, Add-ons)</li>
+                        <li><strong>price</strong> - Decimal price value</li>
+                        <li><strong>is_available</strong> - Boolean flag (1 = available, 0 = unavailable)</li>
+                        <li><strong>description</strong> - Product description</li>
+                        <li><strong>image</strong> - Image filename</li>
+                        <li><strong>is_deleted</strong> - Soft delete flag</li>
+                        <li><strong>created_at</strong> - Timestamp of creation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q16: What information is stored in the ORDERS table?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>order_id</strong> - Unique order identifier</li>
+                        <li><strong>customer_id</strong> - Reference to customer</li>
+                        <li><strong>order_datetime</strong> - When the order was placed</li>
+                        <li><strong>total_amount</strong> - Total order price</li>
+                        <li><strong>payment_method</strong> - Cash, GCash, or Card</li>
+                        <li><strong>order_status</strong> - Pending, Preparing, Completed, or Cancelled</li>
+                        <li><strong>cancel_reason</strong> - Reason if order was cancelled</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q17: What is the purpose of the INVENTORY table?</div>
+                <div class="answer">
+                    The inventory table tracks:
+                    <ul>
+                        <li>Ingredient names and units of measure (pcs, grams, liters, etc.)</li>
+                        <li>Current stock level for each ingredient</li>
+                        <li>Reorder threshold - alerts when stock falls below this level</li>
+                        <li>Last updated timestamp</li>
+                    </ul>
+                    This helps manage ingredient stock and prevent running out of essential items.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q18: How are products linked to their ingredients?</div>
+                <div class="answer">
+                    Through the <strong>product_ingredients</strong> junction table which stores:
+                    <ul>
+                        <li><strong>product_id</strong> - Reference to the product</li>
+                        <li><strong>inventory_id</strong> - Reference to the ingredient</li>
+                        <li><strong>quantity_used</strong> - How much of that ingredient is needed</li>
+                    </ul>
+                    Example: A "Caramel Macchiato" product links to ingredients like espresso, milk, caramel syrup with specific quantities.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: PDO & DATABASE CONNECTION -->
+        <div class="section">
+            <div class="section-title">🔌 SECTION 5: PDO & DATABASE CONNECTION</div>
+            
+            <div class="qa-block">
+                <div class="question">Q19: What is PDO and why is it used?</div>
+                <div class="answer">
+                    <strong>PDO = PHP Data Objects</strong> - It's a PHP interface/library that allows your code to communicate with databases.
+                    <br><br>
+                    Think of PDO as a <strong>"translator"</strong>:
+                    <ul>
+                        <li>Your PHP code → PDO → MySQL Database</li>
+                        <li>Database → PDO → Your PHP code</li>
+                    </ul>
+                    It's a <strong>LOCAL API</strong>, not a web API - it only talks to your database on your computer.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q20: Is PDO a real API?</div>
+                <div class="answer">
+                    <strong>YES!</strong> PDO is a real, legitimate PHP API, but it's different from web APIs:
+                    <ul>
+                        <li><strong>PDO (Database API):</strong> Local communication between PHP and database (no internet transmission)</li>
+                        <li><strong>Web/REST API:</strong> Communication over internet to external servers (like GCash API, Google API)</li>
+                    </ul>
+                    Your system uses PDO correctly for local database access.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q21: Where is the database connection configured?</div>
+                <div class="answer">
+                    In the file <strong>config/db.php</strong>
+                    <div class="code-block">
+&lt;?php
+$pdo = new PDO(
+  "mysql:host=localhost;dbname=torki_cafe",
+  $username,
+  $password
+);
+?&gt;
+                    </div>
+                    This creates a PDO object that all PHP files use to communicate with MySQL.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q22: How does the system query the database using PDO?</div>
+                <div class="answer">
+                    Common PDO methods used:
+                    <ul>
+                        <li><strong>$pdo->query()</strong> - Simple query execution</li>
+                        <li><strong>$pdo->prepare()</strong> - Prepare statement for security</li>
+                        <li><strong>execute()</strong> - Execute prepared statement</li>
+                        <li><strong>fetch()</strong> - Get one result</li>
+                        <li><strong>fetchAll()</strong> - Get all results</li>
+                    </ul>
+                    Example: <code>$pdo->query("SELECT * FROM products")</code> returns product data.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: KEY FEATURES & FUNCTIONALITY -->
+        <div class="section">
+            <div class="section-title">⚙️ SECTION 6: KEY FEATURES & FUNCTIONALITY</div>
+            
+            <div class="qa-block">
+                <div class="question">Q23: What payment methods are supported?</div>
+                <div class="answer">
+                    The system supports three payment methods:
+                    <ul>
+                        <li><strong>Cash</strong> - Direct payment</li>
+                        <li><strong>GCash</strong> - Mobile payment (Philippine digital wallet)</li>
+                        <li><strong>Card</strong> - Credit/Debit card payment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q24: What are the possible order statuses?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Pending</strong> - Order just placed, waiting to be prepared</li>
+                        <li><strong>Preparing</strong> - Staff is making the order</li>
+                        <li><strong>Completed</strong> - Order is ready for pickup</li>
+                        <li><strong>Cancelled</strong> - Order was cancelled with reason noted</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q25: What does the feedback system do?</div>
+                <div class="answer">
+                    After ordering, customers can:
+                    <ul>
+                        <li>Rate their experience (1-5 stars)</li>
+                        <li>Leave written comments/feedback</li>
+                        <li>Data is stored in the <strong>customers</strong> table</li>
+                        <li>Admins can view feedback in the admin dashboard</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q26: How does the inventory reorder system work?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Each ingredient has a <strong>reorder_threshold</strong> set (e.g., 10 units)</li>
+                        <li>When <strong>current_stock</strong> falls below threshold, admin is alerted</li>
+                        <li>Prevents running out of critical ingredients</li>
+                        <li>Helps with supply chain management</li>
+                    </ul>
+                    Example: If espresso beans have threshold of 5kg and stock drops to 4kg, alert triggers.
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q27: What is the purpose of the recipe system?</div>
+                <div class="answer">
+                    The recipe system links:
+                    <ul>
+                        <li><strong>Products</strong> (what customers order)</li>
+                        <li><strong>Ingredients</strong> (what's needed to make it)</li>
+                        <li><strong>Quantities</strong> (how much of each ingredient)</li>
+                    </ul>
+                    Example Recipe: "Caramel Macchiato" = 2 shots espresso + 200ml milk + 50ml caramel syrup
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q28: What reports and analytics does the system provide?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Daily Sales:</strong> Total revenue for each day</li>
+                        <li><strong>Weekly Trends:</strong> Sales chart for 7-day period</li>
+                        <li><strong>Top Products:</strong> Best-selling items</li>
+                        <li><strong>Category Sales:</strong> Revenue by product category</li>
+                        <li><strong>Order Summary:</strong> Total orders and completion rate</li>
+                        <li><strong>Customer Feedback:</strong> Ratings and comments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 7: API ENDPOINTS -->
+        <div class="section">
+            <div class="section-title">🔗 SECTION 7: API ENDPOINTS</div>
+            
+            <div class="qa-block">
+                <div class="question">Q29: What API endpoints does the system have?</div>
+                <div class="answer">
+                    Located in the <strong>api/</strong> folder:
+                    <table>
+                        <tr>
+                            <th>File</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td>place_order.php</td>
+                            <td>Creates a new customer order from kiosk</td>
+                        </tr>
+                        <tr>
+                            <td>update_order_status.php</td>
+                            <td>Updates order status (Pending → Preparing → Completed)</td>
+                        </tr>
+                        <tr>
+                            <td>save_feedback.php</td>
+                            <td>Saves customer feedback and ratings</td>
+                        </tr>
+                        <tr>
+                            <td>toggle_product.php</td>
+                            <td>Toggles product availability (on/off)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q30: What does the place_order.php API do?</div>
+                <div class="answer">
+                    When a customer places an order from the kiosk:
+                    <ul>
+                        <li>Creates a new customer record with session ID</li>
+                        <li>Creates an order record with total amount and payment method</li>
+                        <li>Adds each item to order_items table with product ID and quantity</li>
+                        <li>Returns confirmation to the kiosk</li>
+                        <li>Order status starts as "Pending"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 8: SYSTEM WORKFLOW -->
+        <div class="section">
+            <div class="section-title">🔄 SECTION 8: SYSTEM WORKFLOW</div>
+            
+            <div class="qa-block">
+                <div class="question">Q31: How does the complete order workflow work?</div>
+                <div class="answer">
+                    <strong>Customer Workflow:</strong>
+                    <ol>
+                        <li>Customer accesses kiosk at <code>/kiosk/index.php</code></li>
+                        <li>Browses menu by categories</li>
+                        <li>Adds items to cart and selects quantity</li>
+                        <li>Confirms order (API call to place_order.php)</li>
+                        <li>Provides feedback and rating</li>
+                        <li>Order confirmation displayed</li>
+                    </ol>
+                    <br>
+                    <strong>Staff Workflow:</strong>
+                    <ol>
+                        <li>Staff logs into admin dashboard</li>
+                        <li>Views pending orders on Orders page</li>
+                        <li>Updates status: Pending → Preparing → Completed</li>
+                        <li>Customer picks up order</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q32: How does the admin login system work?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Admin goes to <code>/admin/login.php</code></li>
+                        <li>Enters username and password</li>
+                        <li>System verifies against <strong>employees</strong> table</li>
+                        <li>Password is checked using hash verification (secure method)</li>
+                        <li>On success, session is created and admin can access dashboard</li>
+                        <li><strong>auth.php</strong> file handles authentication logic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q33: What happens when a product is toggled unavailable?</div>
+                <div class="answer">
+                    When admin marks a product as unavailable:
+                    <ul>
+                        <li>The <strong>toggle_product.php</strong> API is called</li>
+                        <li>Updates the <strong>is_available</strong> flag in products table</li>
+                        <li>Product disappears from customer kiosk menu</li>
+                        <li>Customers cannot order that item</li>
+                        <li>Useful when running low on stock or out of ingredients</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 9: TECHNICAL ARCHITECTURE -->
+        <div class="section">
+            <div class="section-title">🏗️ SECTION 9: TECHNICAL ARCHITECTURE</div>
+            
+            <div class="qa-block">
+                <div class="question">Q34: What is the system architecture?</div>
+                <div class="answer">
+                    <strong>Three-Tier Architecture:</strong>
+                    <ol>
+                        <li><strong>Presentation Layer (Frontend)</strong>
+                            <ul>
+                                <li>kiosk/ - Customer interface (HTML, CSS, JavaScript)</li>
+                                <li>admin/ - Staff interface (HTML, CSS, JavaScript)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Application Layer (Backend)</strong>
+                            <ul>
+                                <li>PHP files handling business logic</li>
+                                <li>API endpoints in api/ folder</li>
+                                <li>Functions in includes/functions.php</li>
+                            </ul>
+                        </li>
+                        <li><strong>Data Layer</strong>
+                            <ul>
+                                <li>MySQL database (torki_cafe)</li>
+                                <li>Accessed via PDO connection</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q35: What files are in the includes/ folder?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>admin_header.php</strong> - Navigation and header for admin pages</li>
+                        <li><strong>admin_footer.php</strong> - Footer for admin pages</li>
+                        <li><strong>auth.php</strong> - Authentication logic for admin login</li>
+                        <li><strong>functions.php</strong> - Reusable PHP functions for database queries and logic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q36: What is in the assets/ folder?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>css/</strong>
+                            <ul>
+                                <li>kiosk.css - Styling for customer kiosk interface</li>
+                                <li>admin.css - Styling for admin dashboard</li>
+                            </ul>
+                        </li>
+                        <li><strong>js/</strong>
+                            <ul>
+                                <li>kiosk.js - JavaScript logic for customer kiosk</li>
+                                <li>admin.js - JavaScript logic for admin dashboard</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q37: What folder structure best describes this project?</div>
+                <div class="answer">
+                    <strong>MVC-like Structure:</strong>
+                    <ul>
+                        <li><strong>Models:</strong> Database files and connection (config/db.php)</li>
+                        <li><strong>Views:</strong> PHP pages with HTML (admin/, kiosk/)</li>
+                        <li><strong>Controllers:</strong> API endpoints and includes/functions.php</li>
+                    </ul>
+                    Each page gathers data, processes it, and displays it to the user.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 10: SECURITY & BEST PRACTICES -->
+        <div class="section">
+            <div class="section-title">🔒 SECTION 10: SECURITY & BEST PRACTICES</div>
+            
+            <div class="qa-block">
+                <div class="question">Q38: How are passwords handled in the system?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Passwords are stored as <strong>hashes</strong> in the database (not plain text)</li>
+                        <li>Uses PHP's built-in hashing functions for security</li>
+                        <li>When user logs in, their password is hashed and compared with stored hash</li>
+                        <li>This prevents unauthorized access if database is compromised</li>
+                        <li>Processed in <strong>auth.php</strong> file</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q39: How does session management work?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Admin Sessions:</strong> Created when staff logs in successfully</li>
+                        <li><strong>Customer Sessions:</strong> Each customer gets a unique session_id when placing order</li>
+                        <li>Sessions prevent unauthorized access to admin pages</li>
+                        <li>Sessions are stored server-side (more secure than cookies alone)</li>
+                        <li><strong>logout.php</strong> destroys session when user logs out</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q40: What security features does the system have?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Password Hashing:</strong> Secure password storage</li>
+                        <li><strong>Session Management:</strong> Prevent unauthorized access</li>
+                        <li><strong>Role-Based Access:</strong> Different employees have different permissions</li>
+                        <li><strong>Admin Login Required:</strong> Kiosk is public but admin section requires authentication</li>
+                        <li><strong>PDO Prepared Statements:</strong> Protect against SQL injection (when implemented)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 11: COMMON QUESTIONS FOR PRESENTATION -->
+        <div class="section">
+            <div class="section-title">❓ SECTION 11: COMMON PRESENTATION QUESTIONS</div>
+            
+            <div class="qa-block">
+                <div class="question">Q41: Why would a café need this system?</div>
+                <div class="answer">
+                    <strong>Benefits:</strong>
+                    <ul>
+                        <li><strong>Efficiency:</strong> Faster order processing with self-service kiosk</li>
+                        <li><strong>Reduced Errors:</strong> Automated order entry reduces mistakes</li>
+                        <li><strong>Better Inventory:</strong> Track ingredients to prevent stockouts</li>
+                        <li><strong>Sales Analytics:</strong> Understand which products are popular</li>
+                        <li><strong>Customer Feedback:</strong> Know what customers think</li>
+                        <li><strong>Staff Management:</strong> Track employee performance and roles</li>
+                        <li><strong>Revenue Management:</strong> Multiple payment methods accepted</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q42: Who are the users of this system?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Customers:</strong> Use the kiosk to order and provide feedback</li>
+                        <li><strong>Barista:</strong> Prepare beverages, update order status</li>
+                        <li><strong>Chef:</strong> Prepare food items</li>
+                        <li><strong>Cashier:</strong> Process payments</li>
+                        <li><strong>Supervisor:</strong> Oversee operations and manage staff</li>
+                        <li><strong>Owner:</strong> Access reports and manage the entire business</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q43: How is this system different from hiring more cashiers?</div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Scalability:</strong> Kiosk can handle multiple customers simultaneously</li>
+                        <li><strong>Consistency:</strong> No human error in order entry</li>
+                        <li><strong>Cost Effective:</strong> One kiosk costs less than salary for multiple cashiers</li>
+                        <li><strong>24/7 Availability:</strong> Kiosk never gets tired</li>
+                        <li><strong>Data Insights:</strong> Automatic tracking of sales and preferences</li>
+                        <li><strong>Freed Up Staff:</strong> Cashiers can focus on other tasks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q44: What were the main challenges in building this system?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Designing intuitive user interface for both customers and staff</li>
+                        <li>Managing complex order workflows and status updates</li>
+                        <li>Ensuring accurate inventory tracking</li>
+                        <li>Integrating multiple payment methods</li>
+                        <li>Balancing features with ease of use</li>
+                        <li>Database design to support all operations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="qa-block">
+                <div class="question">Q45: What are possible future improvements?</div>
+                <div class="answer">
+                    <ul>
+                        <li>Mobile app for ordering (iOS/Android)</li>
+                        <li>Online ordering and delivery integration</li>
+                        <li>Real-time kitchen display system</li>
+                        <li>Loyalty program for repeat customers</li>
+                        <li>Email/SMS notifications for orders</li>
+                        <li>Advanced predictive analytics for sales forecasting</li>
+                        <li>Integration with third-party payment gateways</li>
+                        <li>Multi-branch support for café chains</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDY TIPS -->
+        <div class="section">
+            <div class="highlight">
+                <h3>💡 Study Tips for Your Presentation</h3>
+                <ul style="margin-top: 15px;">
+                    <li><strong>Start with the big picture:</strong> Understand what the system does overall before diving into details</li>
+                    <li><strong>Practice explaining the workflow:</strong> Be able to walk through a complete order from customer to delivery</li>
+                    <li><strong>Know the database structure:</strong> Be ready to explain what data is stored and why</li>
+                    <li><strong>Emphasize the benefits:</strong> Focus on why a café would want this system</li>
+                    <li><strong>Use simple examples:</strong> Reference specific products (Caramel Macchiato, Club Sandwich) when explaining</li>
+                    <li><strong>Show the separation:</strong> Highlight how customer interface (kiosk) is separate from staff interface (admin)</li>
+                    <li><strong>Be ready for technical questions:</strong> Understand PDO, MySQL, and basic PHP concepts</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #8B4513;">
+            <p style="color: #666; font-size: 0.9em;">
+                <strong>Good luck with your presentation! ☕</strong><br>
+                This study guide covers all major aspects of the Turq Café System.<br>
+                Feel free to add more details specific to your implementation.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Simple print-friendly message
+        window.addEventListener('beforeprint', function() {
+            console.log('Printing study guide...');
+        });
+    </script>
+</body>
+</html>
